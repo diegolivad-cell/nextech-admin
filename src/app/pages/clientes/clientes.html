@@ -1,0 +1,47 @@
+<div class="clientes-page">
+  <div class="page-header">
+    <h2>Gestión de Clientes</h2>
+    <button class="btn-primary" (click)="mostrarFormulario = true">+ Nuevo Cliente</button>
+  </div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <h3>Nuevo Cliente</h3>
+    <div class="form-grid">
+      <input [(ngModel)]="nuevoCliente.nombre" placeholder="Nombre completo" class="form-input">
+      <input [(ngModel)]="nuevoCliente.email" placeholder="Email" class="form-input">
+      <input [(ngModel)]="nuevoCliente.telefono" placeholder="Teléfono" class="form-input">
+      <input [(ngModel)]="nuevoCliente.totalCompras" placeholder="Total compras (Q)" type="number" class="form-input">
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardarCliente()">Guardar</button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="busqueda" placeholder="🔍 Buscar cliente..." class="search-input">
+    <span class="results-count">{{ clientesFiltrados().length }} clientes</span>
+  </div>
+
+  <div class="clientes-grid">
+    <div class="cliente-card" *ngFor="let cliente of clientesFiltrados()">
+      <div class="cliente-avatar">{{ cliente.nombre.charAt(0) }}</div>
+      <div class="cliente-info">
+        <div class="cliente-nombre">{{ cliente.nombre }}</div>
+        <div class="cliente-email">{{ cliente.email }}</div>
+        <div class="cliente-tel">📞 {{ cliente.telefono }}</div>
+      </div>
+      <div class="cliente-stats">
+        <div class="stat">
+          <div class="stat-val">{{ cliente.compras }}</div>
+          <div class="stat-lbl">Compras</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Q{{ cliente.totalCompras | number }}</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+      </div>
+      <button class="btn-delete" (click)="eliminarCliente(cliente.id)">🗑️</button>
+    </div>
+  </div>
+</div>

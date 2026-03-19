@@ -1,0 +1,58 @@
+.dashboard { display: flex; flex-direction: column; gap: 24px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.stat-card {
+  background: white; border-radius: 12px; padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+}
+
+.stat-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+.blue { background: #eff6ff; }
+.green { background: #f0fdf4; }
+.purple { background: #faf5ff; }
+.orange { background: #fff7ed; }
+
+.stat-value { font-size: 24px; font-weight: 800; color: #1e293b; }
+.stat-label { font-size: 13px; color: #64748b; margin: 2px 0; }
+.stat-change { font-size: 12px; font-weight: 600; }
+.positive { color: #10b981; }
+.negative { color: #ef4444; }
+
+.dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+.card {
+  background: white; border-radius: 12px; padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+}
+
+.card-header { margin-bottom: 20px; }
+.card-header h2 { font-size: 16px; font-weight: 700; color: #1e293b; }
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left; padding: 10px 12px; font-size: 12px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  color: #94a3b8; border-bottom: 1px solid #e2e8f0;
+}
+.data-table td { padding: 12px; font-size: 14px; border-bottom: 1px solid #f1f5f9; }
+.data-table tr:last-child td { border-bottom: none; }
+
+.badge-status {
+  padding: 4px 10px; background: #dcfce7; color: #16a34a;
+  border-radius: 99px; font-size: 12px; font-weight: 600;
+}
+
+.stock-list { display: flex; flex-direction: column; gap: 16px; }
+.stock-item { display: flex; align-items: center; gap: 12px; }
+.stock-name { font-size: 13px; font-weight: 500; width: 140px; flex-shrink: 0; }
+.stock-bar-wrap { flex: 1; background: #f1f5f9; border-radius: 99px; height: 8px; overflow: hidden; }
+.stock-bar { height: 100%; background: #3b82f6; border-radius: 99px; transition: width 0.3s; }
+.stock-qty { font-size: 13px; font-weight: 700; width: 50px; text-align: right; }
+.stock-qty.danger { color: #ef4444; }

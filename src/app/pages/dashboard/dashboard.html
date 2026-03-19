@@ -1,0 +1,77 @@
+<div class="dashboard">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">💰</div>
+      <div class="stat-info">
+        <div class="stat-value">Q55,449</div>
+        <div class="stat-label">Ventas Totales</div>
+        <div class="stat-change positive">↑ 12% este mes</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">📦</div>
+      <div class="stat-info">
+        <div class="stat-value">10</div>
+        <div class="stat-label">Productos</div>
+        <div class="stat-change positive">↑ 2 nuevos</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">👥</div>
+      <div class="stat-info">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Clientes</div>
+        <div class="stat-change positive">↑ 1 nuevo</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🛒</div>
+      <div class="stat-info">
+        <div class="stat-value">9</div>
+        <div class="stat-label">Pedidos</div>
+        <div class="stat-change negative">↓ 3 pendientes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header">
+        <h2>Ventas Recientes</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Total</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let venta of ventas">
+            <td>{{ venta.cliente }}</td>
+            <td>{{ venta.producto }}</td>
+            <td>Q{{ venta.total }}</td>
+            <td><span class="badge-status">{{ venta.estado }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Stock Bajo</h2>
+      </div>
+      <div class="stock-list">
+        <div class="stock-item" *ngFor="let item of stockBajo">
+          <div class="stock-name">{{ item.nombre }}</div>
+          <div class="stock-bar-wrap">
+            <div class="stock-bar" [style.width.%]="(item.stock / 10) * 100"></div>
+          </div>
+          <div class="stock-qty" [class.danger]="item.stock <= 3">{{ item.stock }} uds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
